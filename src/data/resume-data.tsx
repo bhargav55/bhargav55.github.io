@@ -46,7 +46,7 @@ export const RESUME_DATA = {
   initials: "BK",
   location: "Bengaluru, India",
   locationLink: "",
-  about: "Staff backend engineer with 10 years of experience",
+  about: "Staff backend engineer",
   summary:
     "Staff backend engineer with 10 years of experience building distributed, event-driven systems. Recent work centres on high-throughput trading and transaction platforms, including a Kafka-based real-time indexer, an order matching engine with settlement, and a transaction pipeline scaled from 100 to 1,000 TPS. Works across TypeScript, Node.js, Go, Rust, Postgres, Redis and Kafka, with a focus on reliability and observability. Also built OrgGPT, a multi-tenant RAG platform that serves grounded answers to AI coding agents.",
   avatarUrl: "",
