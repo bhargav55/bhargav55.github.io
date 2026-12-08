@@ -109,19 +109,20 @@ export default function Page() {
 
               <Card key={work.company}>
                 <CardHeader>
-                  <div className="flex items-center justify-between gap-x-2 text-base">
-                    <h3 className="inline-flex items-center justify-center gap-x-1 font-semibold leading-none">
-                      <a className="hover:underline flex items-center gap-x-2" href={work.link}>
+                  <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-base">
+                    <h3 className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1 gap-y-1 font-semibold leading-none">
+                      <a className="inline-flex shrink-0 items-center gap-x-2 hover:underline" href={work.link}>
                           <img
                             src={work.logo}
                             alt={`${work.company} logo`}
                             width={16}
                             height={16}
+                            className="shrink-0"
                           />
                         {work.company}
                       </a>
 
-                      <span className="inline-flex gap-x-1">
+                      <span className="inline-flex flex-wrap gap-1">
                         {work.badges.map((badge) => (
                           <Badge
                             variant="secondary"
@@ -133,7 +134,7 @@ export default function Page() {
                         ))}
                       </span>
                     </h3>
-                    <div className="text-sm tabular-nums text-gray-500">
+                    <div className="shrink-0 whitespace-nowrap text-sm tabular-nums text-gray-500">
                       {work.start} - {work.end ?? "Present"}
                     </div>
                   </div>
@@ -152,12 +153,23 @@ export default function Page() {
 
         <Section>
           <h2 className="text-xl font-bold">Skills</h2>
-          <div className="flex flex-wrap gap-1">
-            {RESUME_DATA.skills.map((skill) => {
+          <div className="flex flex-col gap-y-3">
+            {RESUME_DATA.skillGroups.map((group) => {
               return (
-                <Badge className="print:text-[10px]" key={skill}>
-                  {skill}
-                </Badge>
+                <div key={group.name} className="flex flex-col gap-1">
+                  <h3 className="font-mono text-xs font-medium text-muted-foreground print:text-[10px]">
+                    {group.name}
+                  </h3>
+                  <div className="flex flex-wrap gap-1">
+                    {group.skills.map((skill) => {
+                      return (
+                        <Badge className="print:text-[10px]" key={skill}>
+                          {skill}
+                        </Badge>
+                      );
+                    })}
+                  </div>
+                </div>
               );
             })}
           </div>
@@ -186,7 +198,7 @@ export default function Page() {
         </Section>
         */}
         <Section className="print-force-new-page scroll-mb-16">
-          <h2 className="text-xl font-bold">Projects</h2>
+          <h2 className="text-xl font-bold">AI Product</h2>
           <div className="-mx-3 grid grid-cols-1 gap-3 print:gap-2">
             {RESUME_DATA.projects.map((project) => {
               return (
@@ -208,11 +220,11 @@ export default function Page() {
             return (
               <Card key={education.school}>
                 <CardHeader>
-                  <div className="flex items-center justify-between gap-x-2 text-base">
-                    <h3 className="font-semibold leading-none">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 text-base">
+                    <h3 className="min-w-0 font-semibold leading-snug">
                       {education.school}
                     </h3>
-                    <div className="text-sm tabular-nums text-gray-500">
+                    <div className="shrink-0 whitespace-nowrap text-sm tabular-nums text-gray-500">
                       {education.start} - {education.end}
                     </div>
                   </div>

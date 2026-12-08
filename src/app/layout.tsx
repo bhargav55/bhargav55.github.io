@@ -6,8 +6,9 @@ import "./globals.css";
 import React from "react";
 
 export const metadata: Metadata = {
-  title: "BK | Bhargav Kacharla",
-  description: "Bhargav Kacharla's Portfolio",
+  title: "Bhargav Kacharla | Staff Backend Engineer",
+  description:
+    "Staff backend engineer with 10 years of experience building distributed, event-driven systems.",
 };
 
 // If loading a variable font, you don't need to specify the font weight
