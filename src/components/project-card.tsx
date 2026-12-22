@@ -8,12 +8,18 @@ import { Badge } from "./ui/badge";
 
 interface Props {
   title: string;
+  subtitle?: string;
   description: string;
   tags: readonly string[];
   link?: string;
 }
 
-export function ProjectCard({ title, description, tags, link }: Props) {
+export function ProjectCard({ title, subtitle, description, tags, link }: Props) {
+  const bullets = description
+    .split("\n")
+    .map((item) => item.trim())
+    .filter(Boolean);
+
   return (
     <Card className="flex flex-col overflow-hidden border border-muted p-3">
       <CardHeader className="">
@@ -32,12 +38,25 @@ export function ProjectCard({ title, description, tags, link }: Props) {
               title
             )}
           </CardTitle>
+          {subtitle ? (
+            <p className="font-mono text-xs text-muted-foreground print:text-[10px]">
+              {subtitle}
+            </p>
+          ) : null}
           <div className="hidden font-mono text-xs underline print:visible">
             {link?.replace("https://", "").replace("www.", "").replace("/", "")}
           </div>
-          <CardDescription className="font-mono text-xs print:text-[10px]">
-            {description}
-          </CardDescription>
+          {bullets.length > 1 ? (
+            <ul className="list-disc list-inside text-pretty font-mono text-xs text-muted-foreground print:text-[10px]">
+              {bullets.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          ) : (
+            <CardDescription className="font-mono text-xs print:text-[10px]">
+              {description}
+            </CardDescription>
+          )}
         </div>
       </CardHeader>
       <div className="mt-auto flex">
