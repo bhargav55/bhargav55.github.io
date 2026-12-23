@@ -8,7 +8,7 @@ import React from "react";
 export const metadata: Metadata = {
   title: "Bhargav Kacharla | Staff Backend Engineer",
   description:
-    "Staff backend engineer with 10 years of experience building distributed, event-driven systems.",
+    "Staff backend engineer owning production distributed systems end to end, from low-latency APIs and Kafka event pipelines to on-call. Also built OrgGPT, a multi-tenant RAG platform used by about 150 users.",
 };
 
 // If loading a variable font, you don't need to specify the font weight
