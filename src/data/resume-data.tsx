@@ -163,7 +163,20 @@ export const RESUME_DATA = {
     {
       title: "OrgGPT",
       subtitle: "Independent product",
-      techStack: ["RAG", "MCP", "Qdrant"],
+      techStack: [
+        "RAG",
+        "MCP",
+        "Qdrant",
+        "LLM Evals",
+        "Prompt Caching",
+        "OpenTelemetry",
+        "Context Engineering",
+        "Tool Calling",
+        "Anthropic SDK",
+        "OpenAI SDK",
+        "TypeScript",
+        "Node.js",
+      ],
       description: [
         "Built OrgGPT, a live multi-tenant RAG product used by about 150 users, with Node backends and a web UI that unifies GitHub, Notion, Slack and docs and serves grounded, cited answers to coding agents through an MCP server that supports Claude and Codex.",
         "Developed the full RAG pipeline with durable ingestion, OpenAI embeddings over Qdrant, and an agentic retrieve-then-answer loop with enforced citations; replaced basic chunking with structured heading- and code-aware chunking and added reranking, improving retrieval precision and lifting Recall@10 from 65% to 90% on internal evals.",
